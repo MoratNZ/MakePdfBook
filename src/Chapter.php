@@ -17,8 +17,8 @@ class Chapter implements \JsonSerializable
     public function __construct(Book $book, int $pageId, string $sortKey)
     {
         $this->book = $book;
-        $this->page_id = $pageId;
-        $this->title = \Title::newFromID($pageId);
+        $this->pageId = $pageId;
+        $this->title = Title::newFromID($pageId);
         $this->page = new Wikipage($this->title);
         $this->sortKey = $sortKey;
     }
@@ -33,13 +33,17 @@ class Chapter implements \JsonSerializable
     {
         global $wgUploadDirectory, $wgScriptPath, $wgUser, $wgServer;
 
-        $this->htmlContent = $this->page->getParserOutput()->getText(options: [
+        $parserOutput = $this->page->getParserOutput();
+        $parserOptions = \ParserOptions::newFromAnon();
+
+        $pipeline = MediaWikiServices::getInstance()->getDefaultOutputPipeline();
+
+        $this->htmlContent = $pipeline->run($parserOutput, $parserOptions,[
             'allowTOC' => false,
             'enableSectionEditLinks' => false,
             'unwrap' => false,
             'deduplicateStyles' => true,
-        ]);
-
+        ])->getContentHolderText();
         # Replace http paths to images with a path to that image in the server's filesystem
         $scriptPath = $wgServer . $wgScriptPath;
         $urlPath = parse_url($scriptPath, PHP_URL_PATH);
