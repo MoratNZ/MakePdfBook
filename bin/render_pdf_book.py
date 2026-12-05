@@ -127,21 +127,21 @@ def render_tree(tree: HtmlElement) -> str:
 
 
 def find_mw_headline(el: HtmlElement) -> HtmlElement | None:
-    return el.find('.//span[@class="mw-headline"]')
+    return el.find('.//div[@class="mw-heading"]')
 
 
-def headline_spans(tree: HtmlElement):
-    """Every mw-headline span in tree that has an id - the anchors internal
+def headline_divs(tree: HtmlElement):
+    """Every mw-heading div in tree that has an id - the anchors internal
     wiki links can target."""
-    return (span for span in tree.iter("span") if span.get("class") == "mw-headline" and span.get("id"))
+    return (div for div in tree.iter("div") if "mw-heading" in div.get("class").split() and div[0].get("id"))
 
 
 def extract_subsections(tree: HtmlElement) -> list[tuple[str, str]]:
     result = []
     for h2 in tree.iter("h2"):
-        span = find_mw_headline(h2)
-        if span is not None and span.get("id"):
-            result.append((span.text_content().strip(), span.get("id")))
+        div = find_mw_headline(h2)
+        if div is not None and div.get("id"):
+            result.append((div.text_content().strip(), div.get("id")))
         else:
             print(f"WARNING: h2 heading has no linkable id, omitting from ToC: {h2.text_content().strip()!r}", file=sys.stderr)
     return result
@@ -212,7 +212,7 @@ def process_titlepage(temp_dir: str, book: dict) -> tuple[str, list[str]]:
 
 
 def wiki_link_target(href: str) -> str | None:
-    """The mw-headline id an internal wiki link points at - or None for anything else (external URL, redlink query string)."""
+    """The mw-heading id an internal wiki link points at - or None for anything else (external URL, redlink query string)."""
     if href.startswith("#"):
         return href[1:] or None
     m = re.match(r"^/index\.php/([^#?]+)(?:#(.+))?$", href)
@@ -226,7 +226,7 @@ def resolve_internal_links(html: str) -> str:
     into an in-document link instead of an external URL
     """
     tree = lxml.html.document_fromstring(html)
-    id_map = {span.get("data-original-id", span.get("id")): span.get("id") for span in headline_spans(tree)}
+    id_map = {div[0].get("data-original-id", div[0].get("id")): div[0].get("id") for div in headline_divs(tree)}
     for link in tree.iter("a"):
         target_id = wiki_link_target(link.get("href", ""))
         if target_id and target_id in id_map:
@@ -252,8 +252,8 @@ def process_chapter(temp_dir: str, n: int, chapter: dict) -> tuple[str, str]:
         chapter_num = n
 
     h1 = tree.find(".//h1")
-    h1_span = find_mw_headline(h1) if h1 is not None else None
-    label = h1_span.text_content().strip() if h1_span is not None else chapter["title"]
+    h1_div = find_mw_headline(h1) if h1 is not None else None
+    label = h1_div.text_content().strip() if h1_div is not None else chapter["title"]
 
     if rules_div is not None:
         rules_div.set("style", f"counter-reset: bookChapter {chapter_num}")
@@ -261,15 +261,15 @@ def process_chapter(temp_dir: str, n: int, chapter: dict) -> tuple[str, str]:
     fix_svg_img_sizing(tree)
     fix_table_headers(tree)
 
-    # MediaWiki only guarantees mw-headline ids are unique per page - once
+    # MediaWiki only guarantees mw-heading ids are unique per page - once
     # chapters are concatenated, e.g. two chapters' h3 "General" collide
     # unless every heading level (not just the h2s with a ToC entry) is
     # prefixed here. The original id is kept in data-original-id so
     # resolve_internal_links() can later match wiki links against it.
-    for span in list(headline_spans(tree)):
-        old_id = span.get("id")
-        span.set("data-original-id", old_id)
-        span.set("id", f"{cid}-{old_id}")
+    for div in list(headline_divs(tree)):
+        old_id = div[0].get("id")
+        div[0].set("data-original-id", old_id)
+        div[0].set("id", f"{cid}-{old_id}")
 
     content = render_tree(tree)
     html = f'<section class="chapter" id="{cid}">\n{content}\n</section>'
