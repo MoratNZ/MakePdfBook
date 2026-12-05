@@ -13,6 +13,8 @@ if (!defined('MEDIAWIKI')) {
 	exit;
 }
 
+$wgTmpDirectory = "/tmp";
+
 # Set this as a draft wiki (enables watermarking of pdf output etc)
 $makepdfIsDraft = false;
 
