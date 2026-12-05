@@ -7,7 +7,7 @@ services:
       database:
         condition: service_healthy
         restart: true
-    image: ghcr.io/moratnz/sca-rules-wiki:v1.1.5
+    image: sca-rules-wiki:dev
     environment:
       - SITE_NAME=${SITE_NAME}
       - BASE_URL=${BASE_URL}
@@ -24,10 +24,6 @@ services:
       - 8080:80
     volumes:
       - type: bind
-        source: ${CONTEXT_DIRECTORY}/image_backups
-        target: /image_backups
-        read_only: false
-      - type: bind
         source: ${CONTEXT_DIRECTORY}/LocalSettings.php
         target: /var/www/html/LocalSettings.php
         read_only: false
@@ -38,6 +34,10 @@ services:
       - type: bind
         source: container_tmp
         target: /tmp
+        read_only: false
+      - type: bind
+        source: ${CONTEXT_DIRECTORY}/images
+        target: /var/www/html/images
         read_only: false
 
   database:
