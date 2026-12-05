@@ -97,7 +97,8 @@ class BookSet implements \JsonSerializable
             ])
             ->from('page')
             ->join('categorylinks', null, 'page_id=cl_from')
-            ->join('category', null, 'cl_target_id=cat_title')
+            ->join('linktarget', null, 'cl_target_id=lt_id')
+            ->join('category', null, 'lt_title=cat_title')
             ->caller('MakePdfBook');
 
         $result = $query->fetchResultSet();
