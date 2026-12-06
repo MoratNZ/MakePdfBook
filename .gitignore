@@ -5,3 +5,4 @@ dev/container_tmp/*
 dev/docker-compose.override.yml
 /.*/
 /test/*
+**/db_data
