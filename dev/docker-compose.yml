@@ -60,3 +60,7 @@ services:
         source: ${CONTEXT_DIRECTORY}/db_backups
         target: /db_backups
         read_only: false
+      - type: bind
+        source: ${CONTEXT_DIRECTORY}/db_data
+        target: /var/lib/mysql
+        read_only: false
