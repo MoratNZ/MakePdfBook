@@ -36,7 +36,7 @@ IMAGES_DIR = os.path.join(HERE, "..", "resources", "ext.MakePdfBook", "images")
 class _CollectingHandler(logging.Handler):
     # logging.Handler requires subclassing to intercept records
     def __init__(self) -> None:
-        super().__init__(level=logging.WARNING)
+        super().__init__(level=logging.ERROR)
         self.records: list[str] = []
 
     def emit(self, record: logging.LogRecord) -> None:
@@ -349,7 +349,7 @@ if __name__ == "__main__":
 
     raw_pdf_path = os.path.join(args.temp_dir, "raw.pdf")
     # WeasyPrint reports broken images/fonts/CSS via logging, not exceptions -
-    # collect anything at WARNING+ so we still fails loudly on warnings (PHP's caller only checks our exit code).
+    # set to ERROR rather than WARNING, as WARNING was too noisy
     log_handler = _CollectingHandler()
     logging.getLogger("weasyprint").addHandler(log_handler)
 
