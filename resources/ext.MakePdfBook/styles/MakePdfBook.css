@@ -17,118 +17,118 @@
 }
 
 /* Remove mediawiki TOC numbering, which always starts with 1*/
-.rulesNumbering~div#toc span.tocnumber {
+section:has(> div.rulesNumbering) ~ section div#toc span.tocnumber {
   display: none;
 }
 
 /* Rules numbering for headings and TOC. No table/figure auto-numbering:
    many existing captions already have a manual "Table N."/"Figure N." */
 body {
-  counter-reset: h2Counter h3Counter h4Counter h5Counter;
+  counter-reset: bookChapter h2Counter h3Counter h4Counter h5Counter;
 }
 
-.rulesNumbering~div#toc+* {
+section:has(> div.rulesNumbering) ~ section div#toc+* {
   counter-set: h2Counter 0;
 }
 
-.rulesNumbering~div#toc ul {
+section:has(> div.rulesNumbering) ~ section div#toc ul {
   list-style-type: none;
 }
 
-.rulesNumbering~h1:before,
-.rulesNumbering~div.globalContent h1:before {
+section:has(> div.rulesNumbering) ~ section h1:before,
+section:has(> div.rulesNumbering) ~ section div.globalContent h1:before {
   content: counter(bookChapter) " ";
 }
 
-.rulesNumbering~* li.toclevel-1>a {
+section:has(> div.rulesNumbering) ~ section * li.toclevel-1>a {
   display: none;
 }
 
-.rulesNumbering~h2,
-.rulesNumbering~div.globalContent h2,
-.rulesNumbering~* li.toclevel-2 {
+section:has(> div.rulesNumbering) ~ section h2,
+section:has(> div.rulesNumbering) ~ section div.globalContent h2,
+section:has(> div.rulesNumbering) ~ section * li.toclevel-2 {
   counter-set: h3Counter 0 h4Counter 0 h5Counter 0;
 }
 
-.rulesNumbering~h2:before,
-.rulesNumbering~div.globalContent h2:before,
-.rulesNumbering~* li.toclevel-2>a>span.toctext:before {
+section:has(> div.rulesNumbering) ~ section h2:before,
+section:has(> div.rulesNumbering) ~ section div.globalContent h2:before,
+section:has(> div.rulesNumbering) ~ section * li.toclevel-2>a>span.toctext:before {
   counter-increment: h2Counter;
   content: counter(bookChapter) "." counter(h2Counter) " ";
 }
 
-.rulesNumbering~h3,
-.rulesNumbering~div.globalContent h3,
-.rulesNumbering~* li.toclevel-3 {
+section:has(> div.rulesNumbering) ~ section h3,
+section:has(> div.rulesNumbering) ~ section div.globalContent h3,
+section:has(> div.rulesNumbering) ~ section * li.toclevel-3 {
   counter-set: h4Counter 0 h5Counter 0;
 }
 
-.rulesNumbering~h3:before,
-.rulesNumbering~div.globalContent h3:before,
-.rulesNumbering~* li.toclevel-3>a>span.toctext:before {
+section:has(> div.rulesNumbering) ~ section h3:before,
+section:has(> div.rulesNumbering) ~ section div.globalContent h3:before,
+section:has(> div.rulesNumbering) ~ section * li.toclevel-3>a>span.toctext:before {
   counter-increment: h3Counter;
   content: counter(bookChapter) "." counter(h2Counter) "." counter(h3Counter) " ";
 }
 
-.rulesNumbering~h4,
-.rulesNumbering~div.globalContent h4,
-.rulesNumbering~* li.toclevel-4 {
+section:has(> div.rulesNumbering) ~ section h4,
+section:has(> div.rulesNumbering) ~ section div.globalContent h4,
+section:has(> div.rulesNumbering) ~ section * li.toclevel-4 {
   counter-set: h5Counter 0;
 }
 
-.rulesNumbering~h4:before,
-.rulesNumbering~div.globalContent h4:before,
-.rulesNumbering~* li.toclevel-4>a>span.toctext:before {
+section:has(> div.rulesNumbering) ~ section h4:before,
+section:has(> div.rulesNumbering) ~ section div.globalContent h4:before,
+section:has(> div.rulesNumbering) ~ section * li.toclevel-4>a>span.toctext:before {
   counter-increment: h4Counter;
   content: counter(bookChapter) "." counter(h2Counter) "." counter(h3Counter) "." counter(h4Counter) " ";
 }
 
-.rulesNumbering~h5:before,
-.rulesNumbering~div.globalContent h5:before,
-.rulesNumbering~* li.toclevel-5>a>span.toctext:before {
+section:has(> div.rulesNumbering) ~ section h5:before,
+section:has(> div.rulesNumbering) ~ section div.globalContent h5:before,
+section:has(> div.rulesNumbering) ~ section * li.toclevel-5>a>span.toctext:before {
   counter-increment: h5Counter;
   content: counter(bookChapter) "." counter(h2Counter) "." counter(h3Counter) "." counter(h4Counter) "." counter(h5Counter) " ";
 }
 
 /* this is required to stop the 'contents' heading in the ToC from becoming '1 contents' */
-.rulesNumbering~* .toctitle h2 {
+section:has(> div.rulesNumbering) ~ section * .toctitle h2 {
   counter-increment: none;
 }
 
-.rulesNumbering~* .toctitle h2:before {
+section:has(> div.rulesNumbering) ~ section * .toctitle h2:before {
   content: none;
 }
 
 /* styling for ordered lists */
-.rulesNumbering~ol,
-.rulesNumbering~div.globalContent ol {
+section:has(> div.rulesNumbering) ~ section ol,
+section:has(> div.rulesNumbering) ~ section div.globalContent ol {
   list-style-type: decimal;
 }
 
-.rulesNumbering~ol>li>ol,
-.rulesNumbering~div.globalContent ol>li>ol {
+section:has(> div.rulesNumbering) ~ section ol>li>ol,
+section:has(> div.rulesNumbering) ~ section div.globalContent ol>li>ol {
   list-style-type: lower-alpha;
 }
 
-.rulesNumbering~ol>li>ol>li>ol,
-.rulesNumbering~div.globalContent ol>li>ol>li>ol {
+section:has(> div.rulesNumbering) ~ section ol>li>ol>li>ol,
+section:has(> div.rulesNumbering) ~ section div.globalContent ol>li>ol>li>ol {
   list-style-type: lower-roman;
 }
 
-.rulesNumbering~ul,
-.rulesNumbering~div.globalContent ul {
+section:has(> div.rulesNumbering) ~ section ul,
+section:has(> div.rulesNumbering) ~ section div.globalContent ul {
   text-indent: 0px;
   list-style-type: circle;
 }
 
-.rulesNumbering~ul>li>ul,
-.rulesNumbering~div.globalContent ul>li>ul {
+section:has(> div.rulesNumbering) ~ section ul>li>ul,
+section:has(> div.rulesNumbering) ~ section div.globalContent ul>li>ul {
   text-indent: 0px;
   list-style-type: circle;
 }
 
-.rulesNumbering~ul>li>ul>li>ul,
-.rulesNumbering~div.globalContent ul>li>ul>li>ul {
+section:has(> div.rulesNumbering) ~ section ul>li>ul>li>ul,
+section:has(> div.rulesNumbering) ~ section div.globalContent ul>li>ul>li>ul {
   text-indent: 0px;
   list-style-type: circle;
 }

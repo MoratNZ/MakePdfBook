@@ -10,6 +10,7 @@ class MakePdfBookHooks
     public static function onBeforePageDisplay(&$out)
     {
         $out->addModules('ext.makePdfBook');
+        $out->addStyle('ext.makePdfBook.styles.MakePdfBook');
         return true;
     }
     public static function onSidebarBeforeOutput($skin, &$sidebar)
