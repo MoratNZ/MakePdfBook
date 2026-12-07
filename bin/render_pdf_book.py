@@ -244,7 +244,7 @@ def process_chapter(temp_dir: str, n: int, chapter: dict) -> tuple[str, str]:
     subsections = extract_subsections(tree)
 
     rules_div = tree.find('.//div[@class="rulesNumbering"]')
-    chapter_num_match = re.search(r'counter-reset:\s*page\s+(\d+)', rules_div.get("style", "")) if rules_div is not None else None
+    chapter_num_match = re.search(r'counter-set:\s*page\s+(\d+)', rules_div.get("style", "")) if rules_div is not None else None
     if chapter_num_match:
         chapter_num = int(chapter_num_match.group(1))
     else:
