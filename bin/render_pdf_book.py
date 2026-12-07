@@ -256,7 +256,7 @@ def process_chapter(temp_dir: str, n: int, chapter: dict) -> tuple[str, str]:
     label = h1_div.text_content().strip() if h1_div is not None else chapter["title"]
 
     if rules_div is not None:
-        rules_div.set("style", f"counter-reset: bookChapter {chapter_num}")
+        rules_div.set("style", f"counter-set: bookChapter {chapter_num}")
 
     fix_svg_img_sizing(tree)
     fix_table_headers(tree)
