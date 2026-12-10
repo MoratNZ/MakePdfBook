@@ -1,7 +1,9 @@
 {
   "name": "MakePdfBook",
-  "version": "2.4.13",
-  "author": ["David Maclagan"],
+  "version": "4.1.5",
+  "author": [
+    "David Maclagan"
+  ],
   "url": "https://github.com/MoratNZ/MakePdfBook",
   "descriptionmsg": "MakePdfBook-desc",
   "license-name": "MIT",
@@ -17,10 +19,16 @@
     "ext.makePdfBook": {
       "localBasePath": "resources/ext.MakePdfBook",
       "remoteExtPath": "MakePdfBook/modules/ext.MakePdfBook",
-      "styles": ["styles/MakePdfBook.css"],
-      "packageFiles": ["scripts/MakePdfBook.js"],
+      "styles": [
+        "styles/MakePdfBook.css"
+      ],
+      "packageFiles": [
+        "scripts/MakePdfBook.js"
+      ],
       "messages": [],
-      "dependencies": ["mediawiki.util"]
+      "dependencies": [
+        "mediawiki.util"
+      ]
     }
   },
   "Hooks": {
@@ -48,7 +56,9 @@
     "MakePdfBook": "GlobalVarConfig::newInstance"
   },
   "MessagesDirs": {
-    "MakePdfBook": ["i18n"]
+    "MakePdfBook": [
+      "i18n"
+    ]
   },
   "manifest_version": 2
 }
